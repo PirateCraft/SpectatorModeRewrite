@@ -30,6 +30,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerCommandPreprocessEvent;
+import org.jetbrains.annotations.NotNull;
 
 public class OnCommandPreprocessListener implements Listener {
 
@@ -40,7 +41,7 @@ public class OnCommandPreprocessListener implements Listener {
     }
 
     @EventHandler
-    public void onCommandEvent(final PlayerCommandPreprocessEvent e) {
+    public void onCommandEvent(final @NotNull PlayerCommandPreprocessEvent e) {
         final Player player = e.getPlayer();
 
         if (player.hasPermission("smpspectator.bypass")) {

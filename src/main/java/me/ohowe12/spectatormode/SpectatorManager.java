@@ -26,7 +26,6 @@ package me.ohowe12.spectatormode;
 import de.myzelyam.api.vanish.VanishAPI;
 import me.ohowe12.spectatormode.state.StateHolder;
 import me.ohowe12.spectatormode.util.Messenger;
-
 import me.ohowe12.spectatormode.util.SpectatorEligibilityChecker;
 import org.bukkit.GameMode;
 import org.bukkit.Material;
@@ -39,8 +38,6 @@ import org.bukkit.potion.PotionEffectType;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
-import org.bukkit.scheduler.BukkitRunnable;
 
 public class SpectatorManager {
     private static final PotionEffect NIGHT_VISION =
@@ -198,13 +195,10 @@ public class SpectatorManager {
     }
 
     private void removeLeads(Player target) {
-        if (plugin.isUnitTest()) {
-            return;
-        }
         List<LivingEntity> leads =
                 target.getNearbyEntities(11, 11, 11).stream()
-                        .filter(entity -> entity instanceof LivingEntity)
-                        .map(entity -> (LivingEntity) entity)
+                        .filter(LivingEntity.class::isInstance)
+                        .map(LivingEntity.class::cast)
                         .filter(LivingEntity::isLeashed)
                         .filter(entity -> entity.getLeashHolder() instanceof Player)
                         .filter(entity -> entity.getLeashHolder().equals(target)).toList();

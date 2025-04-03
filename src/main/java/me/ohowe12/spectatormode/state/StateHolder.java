@@ -26,8 +26,6 @@ package me.ohowe12.spectatormode.state;
 import me.ohowe12.spectatormode.SpectatorMode;
 import me.ohowe12.spectatormode.util.Logger;
 import me.ohowe12.spectatormode.util.Messenger;
-import org.apache.commons.lang.Validate;
-import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
@@ -74,32 +72,26 @@ public class StateHolder {
     }
 
     public void addPlayer(@NotNull Player player) {
-        Validate.notNull(player, "Player cannot be null!");
         stateMap.put(player.getUniqueId().toString(), State.fromPlayer(player, plugin));
     }
 
     public boolean hasPlayer(@NotNull Player player) {
-        Validate.notNull(player, "Player cannot be null");
         return hasPlayer(player.getUniqueId());
     }
 
     public boolean hasPlayer(@NotNull UUID uuid) {
-        Validate.notNull(uuid, "uuid cannot be null");
         return stateMap.containsKey(uuid.toString());
     }
 
     public State getPlayer(@NotNull Player player) {
-        Validate.notNull(player, "Player cannot be null");
         return getPlayer(player.getUniqueId());
     }
 
     public State getPlayer(@NotNull UUID uuid) {
-        Validate.notNull(uuid, "uuid cannot be null");
         return stateMap.get(uuid.toString());
     }
 
     public void removePlayer(@NotNull Player player) {
-        Validate.notNull(player, "Player cannot be null");
         UUID uuid = player.getUniqueId();
         if (!hasPlayer(uuid)) {
             return;

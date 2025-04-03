@@ -52,7 +52,7 @@ public class OnMoveListener implements Listener {
 
     @EventHandler
     public void onMove(@NotNull PlayerMoveEvent moveEvent) {
-        if (moveEvent.getTo() != null && (moveEvent.getFrom().getY() != moveEvent.getTo().getY() || moveEvent.getFrom().getX() != moveEvent.getTo().getX() || moveEvent.getFrom().getZ() != moveEvent.getTo().getZ())) {
+        if (moveEvent.getFrom().getY() != moveEvent.getTo().getY() || moveEvent.getFrom().getX() != moveEvent.getTo().getX() || moveEvent.getFrom().getZ() != moveEvent.getTo().getZ()) {
             plugin.getSpectatorManager().getStateHolder().removePlayerAwaitingFromMoved(moveEvent.getPlayer());
         }
         if (shouldProcessEvent(moveEvent) && shouldCancelMoveEvent(moveEvent)) {
@@ -83,33 +83,24 @@ public class OnMoveListener implements Listener {
         );
     }
 
-    private boolean outsideWorldBorder(PlayerMoveEvent moveEvent) {
-        if (plugin.isUnitTest()) {
-            return false;
-        }
+    private boolean outsideWorldBorder(@NotNull PlayerMoveEvent moveEvent) {
         Location toLocation = moveEvent.getTo();
-        if (toLocation == null) {
-            return false;
-        }
         World world = Objects.requireNonNull(toLocation.getWorld());
         return !world.getWorldBorder().isInside(toLocation);
     }
 
-    private boolean isNotSpectating(PlayerMoveEvent moveEvent) {
+    private boolean isNotSpectating(@NotNull PlayerMoveEvent moveEvent) {
         return moveEvent.getPlayer().getSpectatorTarget() == null;
     }
 
 
-    private boolean checkAndEnforceY(PlayerMoveEvent moveEvent) {
+    private boolean checkAndEnforceY(@NotNull PlayerMoveEvent moveEvent) {
         double yLevel = plugin.getConfigManager().getDouble("y-level");
         Location toLocation = moveEvent.getTo();
-        if (toLocation == null) {
-            return false;
-        }
         return toLocation.getY() <= yLevel;
     }
 
-    private void cancelPlayerMoveEvent(PlayerMoveEvent moveEvent) {
+    private void cancelPlayerMoveEvent(@NotNull PlayerMoveEvent moveEvent) {
         moveEvent.setTo(moveEvent.getFrom());
         moveEvent.setCancelled(true);
     }
@@ -124,8 +115,7 @@ public class OnMoveListener implements Listener {
                 (List<String>) plugin.getConfigManager().getList("disallowed-blocks");
 
         final float bubbleSize = plugin.getConfigManager().getInt("bubble-size") / 100.0f;
-        if (moveEvent.getTo() == null
-                || !(enforceNonTransparent || enforceAllBlocks || disallowedBlocks.size() > 0))
+        if (!(enforceNonTransparent || enforceAllBlocks || !disallowedBlocks.isEmpty()))
             return false;
         for (int x = -1; x < 2; x++) {
             for (int y = 0; y < 3; y++) {
@@ -145,7 +135,7 @@ public class OnMoveListener implements Listener {
         return false;
     }
 
-    private boolean distanceTooFar(PlayerMoveEvent moveEvent) {
+    private boolean distanceTooFar(@NotNull PlayerMoveEvent moveEvent) {
         int distance = plugin.getConfigManager().getInt("distance");
         Location originalLocation =
                 plugin.getSpectatorManager()
@@ -153,9 +143,6 @@ public class OnMoveListener implements Listener {
                         .getPlayer(moveEvent.getPlayer())
                         .getPlayerLocation();
         Location toLocation = moveEvent.getTo();
-        if (toLocation == null) {
-            return false;
-        }
         if(originalLocation.getWorld().equals(toLocation.getWorld())) {
             return (originalLocation.distance(toLocation)) > distance;
         } else {
@@ -163,12 +150,12 @@ public class OnMoveListener implements Listener {
         }
     }
 
-    private boolean shouldCancelTeleport(PlayerTeleportEvent teleportEvent) {
+    private boolean shouldCancelTeleport(@NotNull PlayerTeleportEvent teleportEvent) {
         return (teleportEvent.getCause() == PlayerTeleportEvent.TeleportCause.SPECTATE)
                 && plugin.getConfigManager().getBoolean("prevent-teleport");
     }
 
-    private boolean shouldProcessEvent(PlayerEvent event) {
+    private boolean shouldProcessEvent(@NotNull PlayerEvent event) {
         return !event.getPlayer().hasPermission("smpspectator.bypass")
                 && plugin.getSpectatorManager().getStateHolder().hasPlayer(event.getPlayer())
                 && event.getPlayer().getGameMode() == GameMode.SPECTATOR;

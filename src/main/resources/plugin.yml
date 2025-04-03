@@ -1,9 +1,10 @@
 name: SpectatorMode
 version: ${project.version}
 main: me.ohowe12.spectatormode.SpectatorMode
-api-version: 1.16
+api-version: 1.21
 softdepend: [ Multiverse-Core, LuckPerms, SuperVanish ]
 load: POSTWORLD
+authors: [ ohowe12, IndexOutOfMJ]
 
 commands:
   s:

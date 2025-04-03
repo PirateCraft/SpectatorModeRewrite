@@ -24,6 +24,7 @@
 package me.ohowe12.spectatormode.util;
 
 import me.ohowe12.spectatormode.SpectatorMode;
+import org.jetbrains.annotations.NotNull;
 
 public class Logger {
 
@@ -38,29 +39,23 @@ public class Logger {
     public static final String WHITE = "\u001B[37m";
     private final SpectatorMode plugin;
     private final ConfigManager config;
-    private final String PREFIX;
-    private final String FOOTER;
+    private final String prefix;
+    private final String footer;
 
-    public Logger(SpectatorMode plugin) {
+    public Logger(@NotNull SpectatorMode plugin) {
         this.plugin = plugin;
         config = plugin.getConfigManager();
-        PREFIX = CYAN;
-        FOOTER = RESET;
+        prefix = CYAN;
+        footer = RESET;
     }
 
     public void debugLog(String message) {
         if (config.getBoolean("debug")) {
-            plugin.getLogger().info(GREEN + "[Debug] " + PREFIX + message + FOOTER);
+            plugin.getLogger().info(GREEN + "[Debug] " + prefix + message + footer);
         }
     }
 
     public void log(String message) {
-        plugin.getLogger().info(PREFIX + message + FOOTER);
-    }
-
-    public void logIfNotInTests(String message) {
-        if (!plugin.isUnitTest()) {
-            log(message);
-        }
+        plugin.getLogger().info(prefix + message + footer);
     }
 }

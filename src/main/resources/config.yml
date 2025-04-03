@@ -67,9 +67,6 @@ disable-switching-message: false
 # If this is true, you won't get the survival-mode-message on join, if the server sent you back into survival
 silence-survival-mode-message-on-join: true
 
-# If this is true the message with a new version, or up to date message will appear
-update-checker: true
-
 # If a hostile mob is within this distance, the player will not be allowed into spectator mode. 0 is off.
 closest-hostile: 0
 

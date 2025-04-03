@@ -24,8 +24,6 @@
 package me.ohowe12.spectatormode.util;
 
 import me.ohowe12.spectatormode.SpectatorMode;
-
-import org.bukkit.ChatColor;
 import org.bukkit.configuration.Configuration;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.jetbrains.annotations.NotNull;
@@ -40,7 +38,7 @@ public class ConfigManager {
     private final FileConfiguration config;
     private final Configuration defaults;
 
-    public ConfigManager(final SpectatorMode plugin, final FileConfiguration config) {
+    public ConfigManager(final SpectatorMode plugin, final @NotNull FileConfiguration config) {
         this.config = config;
         this.defaults = config.getDefaults();
 
@@ -68,7 +66,7 @@ public class ConfigManager {
     }
 
     public @NotNull String getColorizedString(@NotNull final String path) {
-        return ChatColor.translateAlternateColorCodes('&', getString(path));
+        return getString(path).replace("&", "§");
     }
 
     public boolean getBoolean(@NotNull final String path) {

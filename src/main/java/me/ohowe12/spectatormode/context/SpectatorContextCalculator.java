@@ -34,11 +34,12 @@ import net.luckperms.api.context.ImmutableContextSet;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.RegisteredServiceProvider;
+import org.jetbrains.annotations.NotNull;
 
 public class SpectatorContextCalculator implements ContextCalculator<Player> {
 
     private final SpectatorMode plugin;
-    private final String CONTEXT_NAME = "SMP Spectator";
+    private static final String CONTEXT_NAME = "SMP Spectator";
 
     public SpectatorContextCalculator(SpectatorMode plugin) {
         this.plugin = plugin;
@@ -54,14 +55,14 @@ public class SpectatorContextCalculator implements ContextCalculator<Player> {
     }
 
     @Override
-    public void calculate(Player target, ContextConsumer contextConsumer) {
+    public void calculate(@NotNull Player target, @NotNull ContextConsumer contextConsumer) {
         contextConsumer.accept(
                 CONTEXT_NAME,
                 String.valueOf(plugin.getSpectatorManager().getStateHolder().hasPlayer(target)));
     }
 
     @Override
-    public ContextSet estimatePotentialContexts() {
+    public @NotNull ContextSet estimatePotentialContexts() {
         ImmutableContextSet.Builder builder = ImmutableContextSet.builder();
         builder.add(CONTEXT_NAME, String.valueOf(true));
         builder.add(CONTEXT_NAME, String.valueOf(false));

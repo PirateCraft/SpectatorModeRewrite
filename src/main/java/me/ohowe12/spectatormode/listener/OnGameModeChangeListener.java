@@ -7,12 +7,13 @@ import org.bukkit.GameMode;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerGameModeChangeEvent;
+import org.jetbrains.annotations.NotNull;
 
 public class OnGameModeChangeListener implements Listener {
     private final SpectatorMode plugin;
     private final StateHolder stateHolder;
 
-    public OnGameModeChangeListener(SpectatorMode plugin) {
+    public OnGameModeChangeListener(@NotNull SpectatorMode plugin) {
         this.plugin = plugin;
         this.stateHolder = plugin.getSpectatorManager().getStateHolder();
     }

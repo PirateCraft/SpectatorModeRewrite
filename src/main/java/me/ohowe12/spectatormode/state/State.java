@@ -24,8 +24,6 @@
 package me.ohowe12.spectatormode.state;
 
 import me.ohowe12.spectatormode.SpectatorMode;
-
-import org.apache.commons.lang.Validate;
 import org.bukkit.Bukkit;
 import org.bukkit.Chunk;
 import org.bukkit.Location;
@@ -35,7 +33,7 @@ import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Mob;
 import org.bukkit.entity.Player;
 import org.bukkit.potion.PotionEffect;
-import org.bukkit.scheduler.BukkitRunnable;
+import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.*;
@@ -50,7 +48,8 @@ public class State {
     private final Map<String, Boolean> mobIds;
     private boolean needsSurvival;
 
-    public State(StateBuilder builder, SpectatorMode plugin) {
+    @Contract(pure = true)
+    public State(@NotNull StateBuilder builder, SpectatorMode plugin) {
         this.plugin = plugin;
         this.mobIds = builder.mobIds;
         this.playerLocation = builder.playerLocation;
@@ -60,8 +59,11 @@ public class State {
         this.needsSurvival = builder.needsSurvival;
     }
 
-    public static State fromPlayer(Player player, SpectatorMode plugin) {
-        Validate.notNull(player);
+    @Contract("null, _ -> fail")
+    public static @NotNull State fromPlayer(Player player, SpectatorMode plugin) {
+        if (player == null) {
+            throw new NullPointerException("The player cannot be null");
+        }
         State state =
                 new StateBuilder(plugin)
                         .setPlayerLocation(player.getLocation())
@@ -102,7 +104,7 @@ public class State {
         this.needsSurvival = needsSurvival;
     }
 
-    public void resetPlayer(Player player) {
+    public void resetPlayer(@NotNull Player player) {
         player.teleport(getPlayerLocation());
         player.setFireTicks(getFireTicks());
         player.addPotionEffects(getPotionEffects());
@@ -110,7 +112,7 @@ public class State {
     }
 
     private void prepareMobs(Player player) {
-        if (!plugin.getConfigManager().getBoolean("mobs") || plugin.isUnitTest()) {
+        if (!plugin.getConfigManager().getBoolean("mobs")) {
             return;
         }
         World world = player.getWorld();
@@ -123,15 +125,14 @@ public class State {
         }
     }
 
-    private void processMobChunk(Chunk chunk, Player player) {
+    private void processMobChunk(@NotNull Chunk chunk, Player player) {
         for (Entity e : chunk.getEntities()) {
             checkAndAddEntity(e, player);
         }
     }
 
     private void checkAndAddEntity(Entity entity, Player player) {
-        if (entity instanceof LivingEntity) {
-            @NotNull LivingEntity living = (LivingEntity) entity;
+        if (entity instanceof LivingEntity living) {
             if (entity instanceof Player) {
                 return;
             }
@@ -141,11 +142,10 @@ public class State {
         }
     }
 
-    private void addLivingEntity(LivingEntity living, Player player) {
+    private void addLivingEntity(@NotNull LivingEntity living, Player player) {
         living.setRemoveWhenFarAway(false);
         boolean targeted = false;
-        if (living instanceof Mob) {
-            @NotNull Mob m = (Mob) living;
+        if (living instanceof Mob m) {
             if (m.getTarget() instanceof Player) {
                 targeted = m.getTarget().equals(player);
             }
@@ -154,7 +154,7 @@ public class State {
     }
 
     public void unPrepareMobs(Player player) {
-        if (!plugin.getConfigManager().getBoolean("mobs") || plugin.isUnitTest()) {
+        if (!plugin.getConfigManager().getBoolean("mobs")) {
             return;
         }
         @NotNull Location loc = getPlayerLocation();
@@ -167,15 +167,13 @@ public class State {
         for (Map.Entry<String, Boolean> entry : getMobIds().entrySet()) {
             UUID key = UUID.fromString(entry.getKey());
             Entity entityEntity = Bukkit.getEntity(key);
-            if (!(entityEntity instanceof LivingEntity)) {
+            if (!(entityEntity instanceof LivingEntity entityLiving)) {
                 continue;
             }
-            LivingEntity entityLiving = (LivingEntity) entityEntity;
 
             entityLiving.setRemoveWhenFarAway(true);
 
-            if (entry.getValue() && entityLiving instanceof Mob) {
-                Mob entityMob = (Mob) entityLiving;
+            if (Boolean.TRUE.equals(entry.getValue()) && entityLiving instanceof Mob entityMob) {
                 entityMob.setTarget(player);
             }
         }

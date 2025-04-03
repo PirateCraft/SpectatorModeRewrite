@@ -24,10 +24,7 @@
 package me.ohowe12.spectatormode.util;
 
 import me.ohowe12.spectatormode.SpectatorMode;
-
-import net.md_5.bungee.api.ChatMessageType;
-import net.md_5.bungee.api.chat.TextComponent;
-
+import net.kyori.adventure.text.Component;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
@@ -67,14 +64,16 @@ public class Messenger {
                 Objects.requireNonNull(plugin.getConfigManager(), "Messenger not initialized")
                         .getColorizedString(msgkey)
                         .replace("/target/", target.getName());
-        ChatMessageType type =
-                cfgmsg.startsWith("/actionbar/")
-                        ? ChatMessageType.ACTION_BAR
-                        : ChatMessageType.CHAT;
+        boolean actionbar = cfgmsg.startsWith("/actionbar/");
         cfgmsg = cfgmsg.replace("/actionbar/", "");
         cfgmsg += extra;
-        if (sender instanceof Player) {
-            ((Player) sender).spigot().sendMessage(type, new TextComponent(cfgmsg));
+        if (sender instanceof Player player) {
+            Component component = Component.text(cfgmsg);
+            if (actionbar) {
+                player.sendActionBar(component);
+            } else  {
+                player.sendMessage(component);
+            }
         } else {
             sender.sendMessage(cfgmsg);
         }
