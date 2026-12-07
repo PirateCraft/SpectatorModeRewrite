@@ -1,14 +1,13 @@
 # **NO LONGER IN DEVELOPMENT**
 
 [![Maintainability](https://api.codeclimate.com/v1/badges/b886095a96a861fe1a35/maintainability)](https://codeclimate.com/github/carelesshippo/SpectatorModeRewrite/maintainability)
-[![Test Coverage](https://api.codeclimate.com/v1/badges/b886095a96a861fe1a35/test_coverage)](https://codeclimate.com/github/carelesshippo/SpectatorModeRewrite/test_coverage)
 # SMP Spectator Mode
 
 ---
 
 ### This plugin is not being actively developed. New features are however welcome. If you would like a new feature open a issue [here](https://github.com/carelesshippo/SpectatorModeRewrite/issues).
 
-Download on [SpigotMC](https://www.spigotmc.org/resources/smp-spectator-mode.77267/)
+Download on [SpigotMC](https://www.spigotmc.org/resources/smp-spectator-mode.77267/). Requires [Paper](https://papermc.io/) 1.21.4 or newer (Spigot and CraftBukkit are not supported).
 
 <details><summary>Default config file</summary>
 <p>
@@ -83,9 +82,6 @@ disable-switching-message: false
 
 # If this is true, you won't get the survival-mode-message on join, if the server sent you back into survival
 silence-survival-mode-message-on-join: true
-
-# If this is true the message with a new version, or up to date message will appear
-update-checker: true
 
 # If a hostile mob is within this distance, the player will not be allowed into spectator mode. 0 is off.
 closest-hostile: 0

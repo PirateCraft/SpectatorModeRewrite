@@ -25,6 +25,7 @@ package me.ohowe12.spectatormode.util;
 
 import me.ohowe12.spectatormode.SpectatorMode;
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
@@ -62,20 +63,18 @@ public class Messenger {
             @NotNull String extra) {
         String cfgmsg =
                 Objects.requireNonNull(plugin.getConfigManager(), "Messenger not initialized")
-                        .getColorizedString(msgkey)
+                        .getString(msgkey)
                         .replace("/target/", target.getName());
         boolean actionbar = cfgmsg.startsWith("/actionbar/");
         cfgmsg = cfgmsg.replace("/actionbar/", "");
-        cfgmsg += extra;
-        if (sender instanceof Player player) {
-            Component component = Component.text(cfgmsg);
-            if (actionbar) {
-                player.sendActionBar(component);
-            } else  {
-                player.sendMessage(component);
-            }
+        Component component =
+                LegacyComponentSerializer.legacyAmpersand()
+                        .deserialize(cfgmsg)
+                        .append(Component.text(extra));
+        if (sender instanceof Player player && actionbar) {
+            player.sendActionBar(component);
         } else {
-            sender.sendMessage(cfgmsg);
+            sender.sendMessage(component);
         }
     }
 }
