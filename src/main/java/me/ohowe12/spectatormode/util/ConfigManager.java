@@ -65,10 +65,6 @@ public class ConfigManager {
         return Objects.requireNonNull(config.getString(path, defaults.getString(path)));
     }
 
-    public @NotNull String getColorizedString(@NotNull final String path) {
-        return getString(path).replace("&", "§");
-    }
-
     public boolean getBoolean(@NotNull final String path) {
         return config.getBoolean(path, defaults.getBoolean(path));
     }
